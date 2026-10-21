@@ -153,9 +153,9 @@ Excludes file IDs that include `tsr-split` or `tsr-shared`.
 **What it does:**
 
 1. Extracts the grouping from the `?tsr-split=<encoded>` query parameter
-2. Decodes it via `decodeIdentifier()` to get the list of properties this
-   virtual file should export (e.g., `['component']`)
-3. Reads shared bindings from `sharedBindingsMap` for the base file
+2. Decodes it via `parseSplitModuleId()` to get the route file and the list of
+   properties this virtual file should export (e.g., `['component']`)
+3. Reads shared bindings from `sharedBindingsMap` for the route file
 4. Calls `compileCodeSplitVirtualRoute()` which:
    - Removes shared binding declarations before traversal (prevents scope
      collision crashes)
@@ -227,6 +227,11 @@ A combined grouping of `['component', 'errorComponent']` becomes
 
 The decoding is the inverse: `decodeIdentifier()` reverses the token
 replacements and splits on `---`.
+
+`createSplitModuleId()` and `parseSplitModuleId()` in `split-module-id.ts`
+apply this encoding to whole module ids. The plugin uses them, and
+`@tanstack/router-plugin` exports them for build tooling that needs to map
+chunks back to route files.
 
 Note: this encoding is not a general-purpose reversible scheme (it maps spaces
 to `_` and decodes `_` back to spaces). It's safe here because split grouping
@@ -550,7 +555,7 @@ eliminated.
 1. Parse AST, collect `findReferencedIdentifiers()` for DCE
 2. For each split-able property in route options:
    - Check if the value is exported (if so, skip splitting — warn user)
-   - Generate a dynamic import URL: `addSplitSearchParamToFilename()`
+   - Generate a dynamic import URL: `createSplitModuleId()`
    - Create importer: `const $$splitComponentImporter = () => import('...')`
    - Replace property value with `lazyRouteComponent(importer, 'component')`
      or `lazyFn(importer, 'loader')`

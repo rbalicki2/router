@@ -7,7 +7,6 @@ import {
   collectIdentifiersFromPattern,
   collectLocalBindingsFromStatement,
   collectModuleLevelRefsFromNode,
-  createIdentifier,
   deadCodeElimination,
   expandDestructuredDeclarations,
   expandSharedDestructuredDeclarators,
@@ -20,8 +19,9 @@ import {
   stripUnreferencedTopLevelExpressionStatements,
   unwrapExportedDeclarations,
 } from '@tanstack/router-utils'
-import { tsrShared, tsrSplit } from '../constants'
+import { tsrShared } from '../constants'
 import { createRouteHmrStatement } from '../hmr'
+import { createSplitModuleId } from '../split-module-id'
 import { getObjectPropertyKeyName } from '../utils'
 import { getFrameworkOptions } from './framework-options'
 import type {
@@ -105,19 +105,6 @@ const SPLIT_NODES_CONFIG = new Map<SplitRouteIdentNodes, SplitNodeMeta>([
 ])
 
 const KNOWN_SPLIT_ROUTE_IDENTS = [...SPLIT_NODES_CONFIG.keys()] as const
-
-function addSplitSearchParamToFilename(
-  filename: string,
-  grouping: Array<string>,
-) {
-  const [bareFilename] = filename.split('?')
-
-  const params = new URLSearchParams()
-  params.append(tsrSplit, createIdentifier(grouping))
-
-  const result = `${bareFilename}?${params.toString()}`
-  return result
-}
 
 function removeSplitSearchParamFromFilename(filename: string) {
   const [bareFilename] = filename.split('?')
@@ -557,8 +544,8 @@ export function compileCodeSplitReferenceRoute(
 
                       // We need to extract the existing search params from the filename, if any
                       // and add the relevant codesplitPrefix to them, then write them back to the filename
-                      const splitUrl = addSplitSearchParamToFilename(
-                        opts.filename,
+                      const splitUrl = createSplitModuleId(
+                        removeSplitSearchParamFromFilename(opts.filename),
                         codeSplitGroup,
                       )
 

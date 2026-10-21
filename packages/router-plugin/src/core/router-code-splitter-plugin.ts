@@ -4,7 +4,7 @@
  */
 
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { decodeIdentifier, logDiff } from '@tanstack/router-utils'
+import { logDiff } from '@tanstack/router-utils'
 import { getConfig, splitGroupingsSchema } from './config'
 import {
   compileCodeSplitReferenceRoute,
@@ -14,14 +14,11 @@ import {
   detectCodeSplitGroupingsFromRoute,
 } from './code-splitter/compilers'
 import { getFrameworkHmrCompilerPlugins } from './code-splitter/plugins/framework-plugins'
-import {
-  defaultCodeSplitGroupings,
-  splitRouteIdentNodes,
-  tsrSplit,
-} from './constants'
+import { defaultCodeSplitGroupings } from './constants'
+import { parseSplitModuleId } from './split-module-id'
 import { debug, normalizePath, routeFactoryCallCodeFilter } from './utils'
 import { createRouterPluginContext } from './router-plugin-context'
-import type { CodeSplitGroupings, SplitRouteIdentNodes } from './constants'
+import type { CodeSplitGroupings } from './constants'
 import type { GetRoutesByFileMapResultValue } from '@tanstack/router-generator'
 import type { CodeSplitCompilerPlugin } from './code-splitter/plugins'
 import type { Config, HmrStyle } from './config'
@@ -217,29 +214,20 @@ export function createRouterCodeSplitterPlugin(
   ): UnpluginTransformResult => {
     if (debug) console.info('Splitting Route: ', id)
 
-    const [_, ...pathnameParts] = id.split('?')
+    const splitModule = parseSplitModuleId(id)
 
-    const searchParams = new URLSearchParams(pathnameParts.join('?'))
-    const splitValue = searchParams.get(tsrSplit)
-
-    if (!splitValue) {
+    if (!splitModule) {
       throw new Error(
         `The split value for the virtual route "${id}" was not found.`,
       )
     }
 
-    const rawGrouping = decodeIdentifier(splitValue)
-    const grouping = [...new Set(rawGrouping)].filter((p) =>
-      splitRouteIdentNodes.includes(p as any),
-    ) as Array<SplitRouteIdentNodes>
-
-    const baseId = id.split('?')[0]!
-    const resolvedSharedBindings = sharedBindingsMap.get(baseId)
+    const resolvedSharedBindings = sharedBindingsMap.get(splitModule.routeFile)
 
     const result = compileCodeSplitVirtualRoute({
       code,
       filename: id,
-      splitTargets: grouping,
+      splitTargets: splitModule.grouping,
       sharedBindings: resolvedSharedBindings,
       compilerPlugins: virtualRouteCompilerPlugins,
     })

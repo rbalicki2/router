@@ -224,3 +224,33 @@ export default defineConfig({
 ```
 
 We highly discourage splitting the `loader` unless you have a specific use case that requires it. In most cases, not splitting off the `loader` and keep it in the main bundle is the best choice for performance.
+
+## Finding split modules in the build output
+
+Build tooling that analyses or preloads route chunks can find the modules the code splitter creates with `parseSplitModuleId` from `@tanstack/router-plugin`. It returns the route file and the split grouping of a split module's id, and `null` for any other module id. `createSplitModuleId` returns the id of the module that holds a grouping of a route file.
+
+```ts
+// vite.config.ts
+import { parseSplitModuleId } from '@tanstack/router-plugin'
+import type { Plugin } from 'vite'
+
+function routeChunksPlugin(): Plugin {
+  return {
+    name: 'route-chunks',
+    generateBundle(_options, bundle) {
+      for (const chunk of Object.values(bundle)) {
+        if (chunk.type !== 'chunk' || !chunk.facadeModuleId) {
+          continue
+        }
+        const splitModule = parseSplitModuleId(chunk.facadeModuleId)
+        if (splitModule) {
+          // e.g. { routeFile: '/app/src/routes/posts.tsx', grouping: ['component'] }
+          console.log(chunk.fileName, splitModule)
+        }
+      }
+    },
+  }
+}
+```
+
+The grouping is the one the route was split with, so it can name a property the route file does not define.

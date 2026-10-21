@@ -23,3 +23,6 @@ export {
   splitRouteIdentNodes,
   defaultCodeSplitGroupings,
 } from './core/constants'
+export type { SplitRouteIdentNodes } from './core/constants'
+export { createSplitModuleId, parseSplitModuleId } from './core/split-module-id'
+export type { SplitModuleIdInfo } from './core/split-module-id'
