@@ -7,7 +7,7 @@ import {
   createMemoryHistory,
   createRootRoute,
   createRoute,
-  createRouter,
+  createPicoRouter,
   useHydrated,
 } from '@tanstack/react-router'
 import {
@@ -197,7 +197,7 @@ export function createFixtureRouter(
     return null
   }
 
-  return createRouter({
+  return createPicoRouter({
     routeTree: root.addChildren([team.addChildren([items])]),
     history: createMemoryHistory({
       initialEntries: [server ? serverUrl : clientUrl],

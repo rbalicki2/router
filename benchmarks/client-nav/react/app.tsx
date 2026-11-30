@@ -5,7 +5,7 @@ import {
   createMemoryHistory,
   createRootRoute,
   createRoute,
-  createRouter,
+  createPicoRouter,
   useParams,
   useSearch,
 } from '@tanstack/react-router'
@@ -361,7 +361,7 @@ function ContextPage() {
 }
 
 export function mountTestApp(container: Element) {
-  const router = createRouter({
+  const router = createPicoRouter({
     history: createMemoryHistory({
       initialEntries: ['/items/0'],
     }),

@@ -271,6 +271,7 @@ export type {
 } from './route'
 
 export { createRouter, Router } from './router'
+export { createPicoRouter } from './picoRouter'
 
 export { lazyFn, SearchParamError } from '@tanstack/router-core'
 

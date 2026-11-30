@@ -1,11 +1,11 @@
 import type { RouterHistory } from '@tanstack/history'
-import { RouterProvider, createRouter } from '@tanstack/react-router'
+import { RouterProvider, createPicoRouter } from '@tanstack/react-router'
 import { createRoot } from 'react-dom/client'
 import { routeTree } from './routeTree.gen'
 import { basepath, localeRewrite } from '../../shared'
 
 export function createTestRouter(history: RouterHistory) {
-  return createRouter({
+  return createPicoRouter({
     routeTree,
     history,
     basepath,

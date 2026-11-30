@@ -306,3 +306,9 @@ intervals should contain zero before trusting similarly sized A/B differences.
 Shared-machine contention can still make small changes unresolved. Do not
 interpret a point estimate alone, or an inconclusive result, as proof that
 a workload is unchanged.
+
+## Comparing Pico with TanStack Store
+
+Upstream uses `createRouter` in all 16 React benchmark apps. This fork uses `createPicoRouter` in the same apps. Both versions run the same navigation steps, selectors, and assertions. Link mounting runs with and without intent preloading in separate workers. The hydration benchmark generates HTML with nonreactive server stores, then hydrates it with the client stores under test.
+
+One mixed navigation iteration completes ten navigations. The links benchmark completes eight navigations with 200 links mounted throughout. During setup, it checks the rendered page, the number of active links, and their destinations.

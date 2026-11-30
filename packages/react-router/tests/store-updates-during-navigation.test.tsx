@@ -10,6 +10,7 @@ import {
   Link,
   Outlet,
   RouterProvider,
+  createPicoRouter,
   createRootRoute,
   createRoute,
   createRouter,
@@ -23,7 +24,8 @@ afterEach(() => {
   cleanup()
 })
 
-function setup({
+function setupRouter({
+  makeRouter,
   beforeLoad,
   loader,
   head,
@@ -33,6 +35,7 @@ function setup({
   defaultPendingMinMs,
   staleTime,
 }: {
+  makeRouter: typeof createRouter
   beforeLoad?: () => any
   loader?: () => any
   head?: () => any
@@ -79,7 +82,7 @@ function setup({
     component: () => <h1>Other Title</h1>,
   })
 
-  const router = createRouter({
+  const router = makeRouter({
     routeTree: rootRoute.addChildren([indexRoute, postsRoute, otherRoute]),
     defaultPendingMs,
     defaultPendingMinMs,
@@ -104,7 +107,7 @@ async function back() {
   expect(title).toBeInTheDocument()
 }
 
-async function run({ select }: ReturnType<typeof setup>) {
+async function run({ select }: ReturnType<typeof setupRouter>) {
   // navigate to /posts
   const link = await waitFor(() => screen.getByRole('link', { name: 'Posts' }))
   const before = select.mock.calls.length
@@ -122,7 +125,11 @@ function resolveAfter(ms: number, value: any) {
   return new Promise<void>((resolve) => setTimeout(() => resolve(value), ms))
 }
 
-describe("Store doesn't update *too many* times during navigation", () => {
+function checkNavigationUpdates(makeRouter: typeof createRouter) {
+  const setup = (
+    options: Omit<Parameters<typeof setupRouter>[0], 'makeRouter'>,
+  ) => setupRouter({ ...options, makeRouter })
+
   test('async loader, async beforeLoad, pendingMs', async () => {
     const params = setup({
       beforeLoad: () => resolveAfter(100, { foo: 'bar' }),
@@ -290,4 +297,14 @@ describe("Store doesn't update *too many* times during navigation", () => {
     // Any change that increases this number should be investigated.
     expect(updates).toBe(0)
   })
-})
+}
+
+describe.each([
+  { engine: 'TanStack Store', makeRouter: createRouter },
+  { engine: 'Pico', makeRouter: createPicoRouter },
+])(
+  "Store doesn't update *too many* times during navigation ($engine)",
+  ({ makeRouter }) => {
+    checkNavigationUpdates(makeRouter)
+  },
+)

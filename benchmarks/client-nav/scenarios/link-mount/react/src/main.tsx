@@ -1,5 +1,5 @@
 import type { RouterHistory } from '@tanstack/history'
-import { RouterProvider, createRouter } from '@tanstack/react-router'
+import { RouterProvider, createPicoRouter } from '@tanstack/react-router'
 import { createRoot } from 'react-dom/client'
 import { resetLinksVisible } from './linkList'
 import { routeTree } from './routeTree.gen'
@@ -11,7 +11,7 @@ export function createTestRouter(
   history: RouterHistory,
   preload: LinkMountPreload = 'default',
 ) {
-  return createRouter({
+  return createPicoRouter({
     routeTree,
     history,
     defaultPreload: preload === 'intent' ? 'intent' : undefined,

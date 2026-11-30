@@ -5,6 +5,7 @@ import {
   Outlet,
   RouterProvider,
   createMemoryHistory,
+  createPicoRouter,
   createRootRoute,
   createRoute,
   createRouter,
@@ -16,7 +17,7 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-describe('public presentation lane contracts', () => {
+function checkPresentation(makeRouter: typeof createRouter) {
   test('visible pending UI publishes every matched route and its loading state', async () => {
     const parentGate = createControlledPromise<string>()
 
@@ -40,7 +41,7 @@ describe('public presentation lane contracts', () => {
       loader: () => 'child data',
       component: () => <div>Child content</div>,
     })
-    const router = createRouter({
+    const router = makeRouter({
       routeTree: rootRoute.addChildren([
         indexRoute,
         parentRoute.addChildren([childRoute]),
@@ -101,7 +102,7 @@ describe('public presentation lane contracts', () => {
       errorComponent: () => <div>Page failed</div>,
       component: () => <div>{pageRoute.useLoaderData()}</div>,
     })
-    const router = createRouter({
+    const router = makeRouter({
       routeTree: rootRoute.addChildren([pageRoute]),
       history: createMemoryHistory({ initialEntries: ['/page'] }),
     })
@@ -159,7 +160,7 @@ describe('public presentation lane contracts', () => {
         return <div>Page revision {search.revision}</div>
       },
     })
-    const router = createRouter({
+    const router = makeRouter({
       routeTree: rootRoute.addChildren([indexRoute, pageRoute]),
       history: createMemoryHistory({ initialEntries: ['/'] }),
     })
@@ -289,7 +290,7 @@ describe('public presentation lane contracts', () => {
         <div>Child revision {childRoute.useSearch().revision}</div>
       ),
     })
-    const router = createRouter({
+    const router = makeRouter({
       routeTree: rootRoute.addChildren([parentRoute.addChildren([childRoute])]),
       history: createMemoryHistory({
         initialEntries: ['/parent/child?revision=1'],
@@ -407,7 +408,7 @@ describe('public presentation lane contracts', () => {
         <div>Page revision {pageRoute.useSearch().revision}</div>
       ),
     })
-    const router = createRouter({
+    const router = makeRouter({
       routeTree: rootRoute.addChildren([indexRoute, pageRoute]),
       history: createMemoryHistory({ initialEntries: ['/'] }),
     })
@@ -515,7 +516,7 @@ describe('public presentation lane contracts', () => {
       path: '/',
       component: () => <div>Home</div>,
     })
-    const router = createRouter({
+    const router = makeRouter({
       routeTree: rootRoute.addChildren([indexRoute]),
       history: createMemoryHistory({ initialEntries: ['/?terminal=false'] }),
     })
@@ -573,7 +574,7 @@ describe('public presentation lane contracts', () => {
       path: '/second',
       component: () => <div>Second</div>,
     })
-    const router = createRouter({
+    const router = makeRouter({
       routeTree: rootRoute.addChildren([indexRoute, firstRoute, secondRoute]),
       history: createMemoryHistory({ initialEntries: ['/'] }),
     })
@@ -609,4 +610,10 @@ describe('public presentation lane contracts', () => {
       unsubscribeRendered()
     }
   })
+}
+describe.each([
+  { engine: 'TanStack Store', makeRouter: createRouter },
+  { engine: 'Pico', makeRouter: createPicoRouter },
+])('public presentation lane contracts ($engine)', ({ makeRouter }) => {
+  checkPresentation(makeRouter)
 })
