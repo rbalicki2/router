@@ -1,0 +1,444 @@
+{
+  "links": {
+    "n": 10,
+    "baseMedianMeanMs": 1.0325450782683672,
+    "picoMedianMeanMs": 1.0393957658154531,
+    "medianPairedPercent": 0.7290928155525678,
+    "medianPairedP99Percent": -0.24049104240302377,
+    "p99Ci95": [
+      -2.6201717674750213,
+      1.6714934848932717
+    ],
+    "totalBaseLaps": 96472,
+    "totalPicoLaps": 96417,
+    "ci95": [
+      -0.7573034003312551,
+      0.8573346629447753
+    ],
+    "byFirst": {
+      "base": 0.8573346629447753,
+      "pico": -0.08043692859208695
+    },
+    "baseFaster": 6,
+    "picoFaster": 4,
+    "maxOutsideCPU": 168.9,
+    "pSignedRank": 0.625,
+    "pHolm17": 1
+  },
+  "mixed": {
+    "n": 10,
+    "baseMedianMeanMs": 1.0678686367554717,
+    "picoMedianMeanMs": 1.0302761197609571,
+    "medianPairedPercent": -3.3065203239029284,
+    "medianPairedP99Percent": -27.841158269847796,
+    "p99Ci95": [
+      -29.05339279687026,
+      -23.25722799220877
+    ],
+    "totalBaseLaps": 93838,
+    "totalPicoLaps": 96880,
+    "ci95": [
+      -4.581325949833126,
+      -2.1554699399086994
+    ],
+    "byFirst": {
+      "base": -2.3102377051500755,
+      "pico": -4.581325949833126
+    },
+    "baseFaster": 1,
+    "picoFaster": 9,
+    "maxOutsideCPU": 167.7,
+    "pSignedRank": 0.00390625,
+    "pHolm17": 0.0546875
+  },
+  "async-pipeline": {
+    "n": 10,
+    "baseMedianMeanMs": 1.1929971022247272,
+    "picoMedianMeanMs": 1.1889481950407759,
+    "medianPairedPercent": -0.35221571554608366,
+    "medianPairedP99Percent": -13.704720890726179,
+    "p99Ci95": [
+      -15.355388391695197,
+      -11.85982720537328
+    ],
+    "totalBaseLaps": 83444,
+    "totalPicoLaps": 83595,
+    "ci95": [
+      -1.2902749459606067,
+      0.5589675297879682
+    ],
+    "byFirst": {
+      "base": -1.1506517408677919,
+      "pico": 0.3102754749274794
+    },
+    "baseFaster": 4,
+    "picoFaster": 6,
+    "maxOutsideCPU": 223.4,
+    "pSignedRank": 0.431640625,
+    "pHolm17": 1
+  },
+  "control-flow": {
+    "n": 10,
+    "baseMedianMeanMs": 1.8136476843720715,
+    "picoMedianMeanMs": 1.8500281680982131,
+    "medianPairedPercent": 2.172428405768767,
+    "medianPairedP99Percent": 8.66328555150363,
+    "p99Ci95": [
+      7.497955798588785,
+      12.7136168549833
+    ],
+    "totalBaseLaps": 55008,
+    "totalPicoLaps": 53700,
+    "ci95": [
+      1.8535793631306863,
+      2.974806788871609
+    ],
+    "byFirst": {
+      "base": 1.8535793631306863,
+      "pico": 2.211489047591364
+    },
+    "baseFaster": 10,
+    "picoFaster": 0,
+    "maxOutsideCPU": 213.1,
+    "pSignedRank": 0.001953125,
+    "pHolm17": 0.033203125
+  },
+  "head": {
+    "n": 10,
+    "baseMedianMeanMs": 1.7492239780209706,
+    "picoMedianMeanMs": 1.7572769068999476,
+    "medianPairedPercent": -0.049596703562121425,
+    "medianPairedP99Percent": -3.7242144796679533,
+    "p99Ci95": [
+      -7.513589224343842,
+      -1.262239756291117
+    ],
+    "totalBaseLaps": 56772,
+    "totalPicoLaps": 56762,
+    "ci95": [
+      -0.8670366475913127,
+      0.8030691211694307
+    ],
+    "byFirst": {
+      "base": 0.23103042787824268,
+      "pico": -0.33022383500248553
+    },
+    "baseFaster": 5,
+    "picoFaster": 5,
+    "maxOutsideCPU": 176.6,
+    "pSignedRank": 1.0,
+    "pHolm17": 1
+  },
+  "history": {
+    "n": 10,
+    "baseMedianMeanMs": 1.0991071755531225,
+    "picoMedianMeanMs": 1.1059876707892542,
+    "medianPairedPercent": 0.673302954495103,
+    "medianPairedP99Percent": -9.501732100743158,
+    "p99Ci95": [
+      -11.632149374711709,
+      -8.817446677586076
+    ],
+    "totalBaseLaps": 90688,
+    "totalPicoLaps": 90001,
+    "ci95": [
+      0.1981975479728948,
+      1.3324048363165364
+    ],
+    "byFirst": {
+      "base": 1.158582692436494,
+      "pico": 0.4157954714966605
+    },
+    "baseFaster": 8,
+    "picoFaster": 2,
+    "maxOutsideCPU": 203.6,
+    "pSignedRank": 0.009765625,
+    "pHolm17": 0.1171875
+  },
+  "hydration": {
+    "n": 10,
+    "baseMedianMeanMs": 5.361388055533437,
+    "picoMedianMeanMs": 5.5523940743140745,
+    "medianPairedPercent": 1.581259064908136,
+    "medianPairedP99Percent": -2.599085418666247,
+    "p99Ci95": [
+      -44.236619371674834,
+      18.06445976838218
+    ],
+    "totalBaseLaps": 8981,
+    "totalPicoLaps": 8916,
+    "ci95": [
+      -9.770016565183104,
+      7.724054856950547
+    ],
+    "byFirst": {
+      "base": 2.3642366369847068,
+      "pico": 0.7982814928315651
+    },
+    "baseFaster": 6,
+    "picoFaster": 4,
+    "maxOutsideCPU": 216.4,
+    "pSignedRank": 0.556640625,
+    "pHolm17": 1
+  },
+  "link-churn": {
+    "n": 10,
+    "baseMedianMeanMs": 2.505145238405773,
+    "picoMedianMeanMs": 2.489222389708865,
+    "medianPairedPercent": -0.9733498284920816,
+    "medianPairedP99Percent": -4.363426724276787,
+    "p99Ci95": [
+      -12.49721083288109,
+      0.35883047343123753
+    ],
+    "totalBaseLaps": 39699,
+    "totalPicoLaps": 40389,
+    "ci95": [
+      -4.086354085295024,
+      0.4750401422359163
+    ],
+    "byFirst": {
+      "base": -3.2939576237311585,
+      "pico": 0.013893843848911125
+    },
+    "baseFaster": 4,
+    "picoFaster": 6,
+    "maxOutsideCPU": 213.1,
+    "pSignedRank": 0.130859375,
+    "pHolm17": 1
+  },
+  "link-mount": {
+    "n": 10,
+    "baseMedianMeanMs": 1.515163365673966,
+    "picoMedianMeanMs": 1.5936603487485388,
+    "medianPairedPercent": 4.00318769150918,
+    "medianPairedP99Percent": 5.003313499248252,
+    "p99Ci95": [
+      1.9828062792125456,
+      7.028817284087363
+    ],
+    "totalBaseLaps": 52708,
+    "totalPicoLaps": 50588,
+    "ci95": [
+      3.179948170369351,
+      6.061808960055415
+    ],
+    "byFirst": {
+      "base": 3.9031025777103157,
+      "pico": 4.103272805308045
+    },
+    "baseFaster": 9,
+    "picoFaster": 1,
+    "maxOutsideCPU": 123.1,
+    "pSignedRank": 0.00390625,
+    "pHolm17": 0.0546875
+  },
+  "link-mount-intent": {
+    "n": 10,
+    "baseMedianMeanMs": 1.532703184919304,
+    "picoMedianMeanMs": 1.6070157968520384,
+    "medianPairedPercent": 4.726047642706832,
+    "medianPairedP99Percent": 4.621638079501411,
+    "p99Ci95": [
+      0.4907396515105078,
+      7.485759478431408
+    ],
+    "totalBaseLaps": 52383,
+    "totalPicoLaps": 49992,
+    "ci95": [
+      2.7489726387477154,
+      5.902035830913754
+    ],
+    "byFirst": {
+      "base": 3.3897371107503016,
+      "pico": 5.026714112358532
+    },
+    "baseFaster": 10,
+    "picoFaster": 0,
+    "maxOutsideCPU": 131.7,
+    "pSignedRank": 0.001953125,
+    "pHolm17": 0.033203125
+  },
+  "loaders": {
+    "n": 10,
+    "baseMedianMeanMs": 1.1678011496618619,
+    "picoMedianMeanMs": 1.15378766810063,
+    "medianPairedPercent": -0.9778309438478683,
+    "medianPairedP99Percent": -13.734807718756848,
+    "p99Ci95": [
+      -14.909341292313849,
+      -9.382610155695076
+    ],
+    "totalBaseLaps": 85257,
+    "totalPicoLaps": 86085,
+    "ci95": [
+      -1.4665611684718693,
+      0.14397963753623455
+    ],
+    "byFirst": {
+      "base": -0.8026329052784664,
+      "pico": -1.1530289824172701
+    },
+    "baseFaster": 3,
+    "picoFaster": 7,
+    "maxOutsideCPU": 144.9,
+    "pSignedRank": 0.083984375,
+    "pHolm17": 0.755859375
+  },
+  "mount": {
+    "n": 10,
+    "baseMedianMeanMs": 0.7911116790902974,
+    "picoMedianMeanMs": 0.805137692169826,
+    "medianPairedPercent": 2.0321909062637644,
+    "medianPairedP99Percent": 5.317580274447731,
+    "p99Ci95": [
+      4.431148461570755,
+      6.090053300620979
+    ],
+    "totalBaseLaps": 126005,
+    "totalPicoLaps": 123786,
+    "ci95": [
+      1.0777035786628808,
+      2.585872009060375
+    ],
+    "byFirst": {
+      "base": 2.585872009060375,
+      "pico": 1.8762251378967365
+    },
+    "baseFaster": 10,
+    "picoFaster": 0,
+    "maxOutsideCPU": 114.7,
+    "pSignedRank": 0.001953125,
+    "pHolm17": 0.033203125
+  },
+  "nested-params": {
+    "n": 10,
+    "baseMedianMeanMs": 2.8192480590479856,
+    "picoMedianMeanMs": 2.8108310926275974,
+    "medianPairedPercent": 0.35446205409094267,
+    "medianPairedP99Percent": -0.3074234367359763,
+    "p99Ci95": [
+      -4.207197559440468,
+      2.264745394602863
+    ],
+    "totalBaseLaps": 35312,
+    "totalPicoLaps": 35291,
+    "ci95": [
+      -1.2106861692134596,
+      0.8231787467417151
+    ],
+    "byFirst": {
+      "base": 0.48868854557133634,
+      "pico": 0.220235562610549
+    },
+    "baseFaster": 6,
+    "picoFaster": 4,
+    "maxOutsideCPU": 220.0,
+    "pSignedRank": 0.921875,
+    "pHolm17": 1
+  },
+  "preload": {
+    "n": 10,
+    "baseMedianMeanMs": 1.7269248255911998,
+    "picoMedianMeanMs": 1.7355827356717868,
+    "medianPairedPercent": 0.16209385154379863,
+    "medianPairedP99Percent": -4.544174413201829,
+    "p99Ci95": [
+      -10.490824015091228,
+      -2.3270384648775346
+    ],
+    "totalBaseLaps": 57040,
+    "totalPicoLaps": 57037,
+    "ci95": [
+      -0.9982947043529311,
+      1.2005547775910452
+    ],
+    "byFirst": {
+      "base": 0.03306202636539357,
+      "pico": 0.6433783949953531
+    },
+    "baseFaster": 6,
+    "picoFaster": 4,
+    "maxOutsideCPU": 155.1,
+    "pSignedRank": 0.76953125,
+    "pHolm17": 1
+  },
+  "rewrites": {
+    "n": 10,
+    "baseMedianMeanMs": 0.9802603947425613,
+    "picoMedianMeanMs": 0.9869593521833889,
+    "medianPairedPercent": 0.20599087285526618,
+    "medianPairedP99Percent": -6.248084170489154,
+    "p99Ci95": [
+      -7.246095089300603,
+      -4.748037961434287
+    ],
+    "totalBaseLaps": 101581,
+    "totalPicoLaps": 101090,
+    "ci95": [
+      -0.5174140554592366,
+      1.2716909355612427
+    ],
+    "byFirst": {
+      "base": 0.7308935843408415,
+      "pico": -0.4304208603391646
+    },
+    "baseFaster": 5,
+    "picoFaster": 5,
+    "maxOutsideCPU": 198.8,
+    "pSignedRank": 0.232421875,
+    "pHolm17": 1
+  },
+  "route-tree-scale": {
+    "n": 10,
+    "baseMedianMeanMs": 1.376625085976755,
+    "picoMedianMeanMs": 1.3620618744713893,
+    "medianPairedPercent": -1.2463935988402897,
+    "medianPairedP99Percent": -18.569280203876282,
+    "p99Ci95": [
+      -19.309140549395934,
+      -17.582935490960672
+    ],
+    "totalBaseLaps": 72477,
+    "totalPicoLaps": 73174,
+    "ci95": [
+      -1.7335692208718667,
+      -0.08065747100150511
+    ],
+    "byFirst": {
+      "base": -1.1697667458861694,
+      "pico": -1.4100940142342644
+    },
+    "baseFaster": 2,
+    "picoFaster": 8,
+    "maxOutsideCPU": 167.6,
+    "pSignedRank": 0.01953125,
+    "pHolm17": 0.21484375
+  },
+  "search-params": {
+    "n": 10,
+    "baseMedianMeanMs": 1.6056400957649823,
+    "picoMedianMeanMs": 1.5851134180568307,
+    "medianPairedPercent": -1.147248088108599,
+    "medianPairedP99Percent": -10.982684022180367,
+    "p99Ci95": [
+      -12.04710751742848,
+      -7.701881842220526
+    ],
+    "totalBaseLaps": 62315,
+    "totalPicoLaps": 62950,
+    "ci95": [
+      -1.7188982897612226,
+      -0.5127681617473678
+    ],
+    "byFirst": {
+      "base": -1.3687837587255558,
+      "pico": -0.925712417491642
+    },
+    "baseFaster": 1,
+    "picoFaster": 9,
+    "maxOutsideCPU": 94.3,
+    "pSignedRank": 0.048828125,
+    "pHolm17": 0.48828125
+  }
+}
